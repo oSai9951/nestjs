@@ -1,4 +1,5 @@
 import { IsBoolean, IsEmail, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength, MinLength } from "class-validator";
+import { CreateProfileDto } from "src/profile/dto/create-profile.dto";
 export class CreateUserDto {
     // @IsNumber()
     // id: number;
@@ -34,4 +35,7 @@ export class CreateUserDto {
     @IsNotEmpty()
     @MinLength(8)
     password: string;
+
+    @IsOptional()
+    profile?: CreateProfileDto | null;
 }

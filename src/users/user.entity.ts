@@ -1,4 +1,5 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Profile } from "src/profile/profile.entity";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
 @Entity()
 export class User {
@@ -29,6 +30,10 @@ export class User {
         nullable: false
     })
     password: string;
+
+    @OneToOne(()=> Profile)
+    @JoinColumn()
+    profile?: Profile;
 
     @CreateDateColumn() //it will set the value of this created at field
     //when the record is created

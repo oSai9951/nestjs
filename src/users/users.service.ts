@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { User } from './user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateUserDto } from './dtos/create-user.dto';
+import { Profile } from 'src/profile/profile.entity';
 
 @Injectable()
 //this will simply tell nest js that user service is a provider that it can be
@@ -15,7 +16,10 @@ export class UsersService {
 
     // we want to create a user repository and we want to inject it.
     @InjectRepository(User)
-    private userRepository: Repository<User>
+    private userRepository: Repository<User>,
+
+    @InjectRepository(Profile)
+    private profileRepository: Repository<Profile>
   ) { }
 
   // users: {
@@ -72,22 +76,36 @@ export class UsersService {
     // this.users.push(user);
 
     // validate if a user exist with the given email
-    const user = await this.userRepository.findOneBy({
-      where: {
-        email: userDto.email
-      }
-    });
+    // const user = await this.userRepository.findOneBy({
+    //   where: {
+    //     email: userDto.email
+    //   }
+    // });
     //handle the error
-    if (user) {
-      return "The user with given email already exists"
-    }
+    // if (user) {
+    //   return "The user with given email already exists"
+    // }
 
     //create that user
     //here we have only created an object using user dto
-    const newUser = this.userRepository.create(userDto)
+    //const newUser = this.userRepository.create(userDto)
 
     //now we have to save it in the database using save function.
     //save function is an async function so we have to await it.
-    return await this.userRepository.save(newUser);
+    //return await this.userRepository.save(newUser);
+  
+   // -- end of above logic
+   //create a profile
+   userDto.profile = userDto.profile ?? {}
+   let profile = this.profileRepository.create(userDto.profile)
+   await this.profileRepository.save(profile)
+
+   //create user object
+   let user = this.userRepository.create(userDto)
+   
+   //set the profile 
+user.profile = profile //typeorm will take care of assigning the profile id
+   //save the user object
+   return await this.userRepository.save(user);
   }
 }
