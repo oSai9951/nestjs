@@ -65,3 +65,25 @@ export class UserService{
         return this.userRepository.find();
     }
 }
+
+Eager Loading:
+Eager loading in TypeORM means that when you fetch an entity from the database,
+its related entities (defined relationships such as @OneToMany, @ManyToOne, @ManyToMany etc.)
+are automatically loaded alongside it - without you having to explicitly
+specify it in your query.
+        this.userRepository.find({
+            //eager loading
+            relations:{
+                profile: true
+            }
+            })
+    In entity: 
+        @OneToOne(()=> Profile, {
+        //cascade allows you to perform delete, update, etc on the profile
+        cascade: ['insert'],
+        eager: true
+        //cascade:true
+         })
+   but "Users" entity knows about profile but profile does know. profile will
+   fetch profile only. So,
+   profile.

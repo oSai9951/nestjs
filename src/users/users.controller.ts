@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Post, Query, ParseIntPipe, DefaultValuePipe, ValidationPipe, Body, ParseBoolPipe, Patch } from "@nestjs/common";
+import { Controller, Get, Param, Post, Query, ParseIntPipe, DefaultValuePipe, ValidationPipe, Body, ParseBoolPipe, Patch, Delete } from "@nestjs/common";
 import { UsersService } from "./users.service";
 import { CreateUserDto } from "./dtos/create-user.dto";
 // import { GetUserParamDto } from "./dtos/get-user-param.dto";
@@ -59,6 +59,12 @@ export class UsersController {
   updateUser(@Body() body: UpdateUserDto) {
     //in patch request, we are not going to pass complete user object
     //{email:"", isMarried: true}
+
+  }
+
+  @Delete("id")
+  public deleteUser(@Param("id", ParseIntPipe) id: number){
+    return this.usersService.deleteUser(id)
 
   }
 }

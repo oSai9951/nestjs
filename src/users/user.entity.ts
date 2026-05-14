@@ -1,3 +1,4 @@
+import { profile } from "console";
 import { Profile } from "src/profile/profile.entity";
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
@@ -31,8 +32,14 @@ export class User {
     })
     password: string;
 
-    @OneToOne(()=> Profile)
-    @JoinColumn()
+    @OneToOne(()=> Profile,(profile) => profile.user, {
+        //cascade allows you to perform delete, update, etc on the profile
+        cascade: ['insert'],
+        // eager: true,
+        //cascade:true
+    })
+   // commented out join for cascade delete
+   // @JoinColumn()
     profile?: Profile;
 
     @CreateDateColumn() //it will set the value of this created at field

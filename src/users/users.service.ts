@@ -54,7 +54,12 @@ export class UsersService {
     //     return this.users;
     // }
     // return "You are not logged";
-    return this.userRepository.find()
+    return this.userRepository.find({
+      //eager loading
+      relations: {
+        profile: true
+      }
+    })
 
   }
 
@@ -93,19 +98,37 @@ export class UsersService {
     //now we have to save it in the database using save function.
     //save function is an async function so we have to await it.
     //return await this.userRepository.save(newUser);
-  
-   // -- end of above logic
-   //create a profile
-   userDto.profile = userDto.profile ?? {}
-   let profile = this.profileRepository.create(userDto.profile)
-   await this.profileRepository.save(profile)
 
-   //create user object
-   let user = this.userRepository.create(userDto)
-   
-   //set the profile 
-user.profile = profile //typeorm will take care of assigning the profile id
-   //save the user object
-   return await this.userRepository.save(user);
+    // -- end of above logic
+    //create a profile. if we must want profile to be created whe user is created
+    userDto.profile = userDto.profile ?? {}
+    // cascade is true so this step is not required
+    //  let profile = this.profileRepository.create(userDto.profile)
+    //  await this.profileRepository.save(profile)
+
+    //create user object
+    let user = this.userRepository.create(userDto)
+
+    //set the profile 
+    user.profile = profile //typeorm will take care of assigning the profile id
+    //save the user object
+    return await this.userRepository.save(user);
+  }
+
+  public async deleteUser(id: number){
+    //find the user with given ID
+    //commented thus out because cascade delete is enabled in user entity
+    // let user = await this.userRepository.findOneBy({
+    //   id})
+
+    //Delete user
+    await this.userRepository.delete(id)
+
+    //delete the profile
+  //commented this out because cascade delete is enabled in user entity
+    // await this.profileRepository.delete(user.profile.id)
+
+    //send a response
+    return {deleted: true}
   }
 }

@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { User } from "src/users/user.entity";
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class Profile {
@@ -43,4 +44,12 @@ export class Profile {
         nullable: true,
     })
     profileImage: string;
+
+    @OneToOne(()=> User, (user)=> user.profile, {
+        //when profile is deleted, then user is deleted
+        onDelete: 'CASCADE'
+    })
+    //for cascade delete, i am using join so that the profile is deleted when user is deleted
+    @JoinColumn()
+    user: User
 }
